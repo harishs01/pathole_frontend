@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Municipal Grievance Redressal Portal | Government of India</title>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Government Header */
+        .gov-header {
+            background: linear-gradient(135deg, #0d1b4a 0%, #1a237e 50%, #283593 100%);
+            color: white;
+            padding: 15px 0;
+            border-bottom: 3px solid #ff9933;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .gov-header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .gov-logo {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .emblem {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ffffff, #f0f0f0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            color: #1a237e;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            border: 3px solid #ff9933;
+        }
+
+        .gov-title h1 {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .gov-title p {
+            font-size: 13px;
+            opacity: 0.9;
+            color: #bbdefb;
+        }
+
+        .gov-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .gov-actions a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: opacity 0.3s;
+        }
+
+        .gov-actions a:hover {
+            opacity: 0.8;
+        }
+
+        .language-selector {
+            background: rgba(255,255,255,0.15);
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Navigation Bar */
+        .nav-bar {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 22px;
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-menu li a:hover,
+        .nav-menu li a.active {
+            background: #f5f5f5;
+            color: #1a237e;
+            border-bottom-color: #ff9933;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 30px;
+            flex: 1;
+        }
+
+        /* Alert Banner */
+        .alert-banner {
+            background: linear-gradient(90deg, #fff8e1 0%, #fff3cd 100%);
+            border-left: 5px solid #ff9800;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .alert-banner i {
+            font-size: 24px;
+            color: #ff9800;
+        }
+
+        .alert-banner div {
+            flex: 1;
+        }
+
+        .alert-banner strong {
+            color: #e65100;
+        }
+
+        /* Complaint Form Card */
+        .form-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #1a237e 0%, #3949ab 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+        }
+
+        .form-header h2 {
+            font-size: 26px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .form-header p {
+            font-size: 15px;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .form-body {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .form-group label i {
+            color: #1a237e;
+            font-size: 18px;
+        }
+
+        .required {
+            color: #f44336;
+            margin-left: 5px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s;
+            font-family: inherit;
+            background: #fafafa;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1a237e;
+            box-shadow: 0 0 0 4px rgba(26, 35, 126, 0.1);
+            background: white;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .char-counter {
+            text-align: right;
+            color: #999;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* File Upload */
+        .file-upload-container {
+            border: 2px dashed #bdbdbd;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            background: #fafafa;
+        }
+
+        .file-upload-container:hover {
+            border-color: #1a237e;
+            background: #f5f5ff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .file-upload-container i {
+            font-size: 48px;
+            color: #1a237e;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .file-upload-container p {
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .file-upload-container strong {
+            color: #1a237e;
+        }
+
+        .file-upload-container input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-preview {
+            margin-top: 15px;
+            display: none;
+            text-align: center;
+        }
+
+        .file-preview img {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: 2px solid #e0e0e0;
+        }
+
+        .file-name {
+            margin-top: 8px;
+            color: #666;
+            font-size: 13px;
+        }
+
+        /* Form Actions */
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1a237e 0%, #3949ab 100%);
+            color: white;
+            flex: 1;
+            box-shadow: 0 4px 15px rgba(26, 35, 126, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(26, 35, 126, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-reset {
+            background: #f5f5f5;
+            color: #666;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-reset:hover {
+            background: #eeeeee;
+            border-color: #bdbdbd;
+        }
+
+        /* Success Box */
+        .success-box {
+            margin-top: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border: 2px solid #4caf50;
+            border-radius: 10px;
+            display: none;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-box .success-icon {
+            font-size: 40px;
+            color: #2e7d32;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .success-box h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .complaint-id-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #1a237e;
+            border: 2px dashed #1a237e;
+            margin-top: 15px;
+        }
+
+        /* Footer */
+        .gov-footer {
+            background: linear-gradient(135deg, #0d1b4a 0%, #1a237e 100%);
+            color: white;
+            padding: 30px 0;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            text-align: center;
+        }
+
+        .footer-content p {
+            margin: 5px 0;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #bbdefb;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Loading State */
+        .btn-primary.loading {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .btn-primary.loading .spinner {
+            display: inline-block;
+        }
+
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 0 20px;
+                margin: 20px auto;
+            }
+
+            .form-body {
+                padding: 25px;
+            }
+
+            .gov-header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .nav-menu li a {
+                padding: 12px 15px;
+                font-size: 13px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Government Header -->
+    <header class="gov-header">
+        <div class="gov-header-content">
+            <div class="gov-logo">
+                <div class="emblem">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <div class="gov-title">
+                    <h1>National Municipal Grievance Redressal Portal</h1>
+                    <p>Ministry of Urban Development, Government of India</p>
+                </div>
+            </div>
+            <div class="gov-actions">
+                <a href="#"><i class="fas fa-user"></i> Login</a>
+                <div class="language-selector">
+                    <i class="fas fa-language"></i> English
+                </div>
+                <a href="#"><i class="fas fa-search"></i> Search</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <ul class="nav-menu">
+                <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#" class="active"><i class="fas fa-file-alt"></i> File Complaint</a></li>
+                <li><a href="#"><i class="fas fa-search"></i> Track Status</a></li>
+                <li><a href="#"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="#"><i class="fas fa-phone"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- Alert Banner -->
+        <div class="alert-banner">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div>
+                <strong>Important Notice:</strong> All complaints are processed within 7 working days. For emergencies, call our 24x7 helpline: <strong>1800-123-4567</strong>
+            </div>
+        </div>
+
+        <!-- Complaint Form -->
+        <div class="form-card">
+            <div class="form-header">
+                <h2><i class="fas fa-clipboard-list"></i> Register Your Complaint</h2>
+                <p>Fields marked with * are mandatory</p>
+            </div>
+
+            <div class="form-body">
+                <form id="complaintForm">
+                    
+                    <!-- Name Field -->
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-user"></i>
+                            Full Name <span class="required">*</span>
+                        </label>
+                        <input type="text" id="name" 
+                               placeholder="Enter your full name as per official records" 
+                               required>
+                    </div>
+
+                    <!-- Location Field -->
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-map-marker-alt"></i>
+                            Location / Address <span class="required">*</span>
+                        </label>
+                        <input type="text" id="location" 
+                               placeholder="Enter complete address of the complaint location" 
+                               required>
+                    </div>
+
+                    <!-- Description Field -->
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-comment-alt"></i>
+                            Complaint Description <span class="required">*</span>
+                        </label>
+                        <textarea id="description" 
+                                  placeholder="Please describe your complaint in detail. Include relevant information like landmarks, issue type, and duration of the problem."
+                                  maxlength="1000"
+                                  required></textarea>
+                        <div class="char-counter">
+                            <span id="charCount">0</span> / 1000 characters
+                        </div>
+                    </div>
+
+                    <!-- Image Upload -->
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-camera"></i>
+                            Upload Evidence / Photo <span class="required">*</span>
+                        </label>
+                        <div class="file-upload-container">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p><strong>Click to upload</strong> or drag and drop</p>
+                            <p style="font-size: 13px; color: #999;">Supported formats: JPG, PNG, GIF (Max 5MB)</p>
+                            <input type="file" id="image" accept="image/*" required>
+                        </div>
+                        <div class="file-preview" id="filePreview">
+                            <img id="previewImage" src="" alt="Preview">
+                            <div class="file-name" id="fileName"></div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Buttons -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submit">
+                            <span> Submit Complaint</span>
+                            <div class="spinner"></div>
+                        </button>
+                        <button type="reset" class="btn btn-reset">
+                            <i class="fas fa-redo"></i> Reset Form
+                        </button>
+                    </div>
+
+                </form>
+
+                <!-- Success Message -->
+                <div class="success-box" id="successBox">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3> Complaint Registered Successfully!</h3>
+                    <p style="text-align: center; color: #555;">Your complaint has been lodged in the system</p>
+                    <div class="complaint-id-box">
+                        Complaint ID: <span id="complaintId"></span>
+                    </div>
+                    <p style="text-align: center; margin-top: 15px; color: #666; font-size: 13px;">
+                        <i class="fas fa-info-circle"></i> 
+                        Please save this ID for future reference and tracking
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="gov-footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">RTI</a>
+                <a href="#">Site Map</a>
+                <a href="#">Help</a>
+            </div>
+            <p>© 2024 National Municipal Grievance Redressal Portal. Government of India. All Rights Reserved.</p>
+            <p>Content owned & maintained by Ministry of Urban Development | Last Updated: 15 January 2024</p>
+        </div>
+    </footer>
+
+    <script>
+        // Character counter for description
+        const descriptionField = document.getElementById('description');
+        const charCount = document.getElementById('charCount');
+
+        descriptionField.addEventListener('input', function() {
+            charCount.textContent = this.value.length;
+        });
+
+        // File preview functionality
+        document.getElementById('image').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const preview = document.getElementById('filePreview');
+            const previewImage = document.getElementById('previewImage');
+            const fileName = document.getElementById('fileName');
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImage.src = e.target.result;
+                    preview.style.display = 'block';
+                    fileName.textContent = '📎 ' + file.name;
+                }
+                reader.readAsDataURL(file);
+            } else {
+                preview.style.display = 'none';
+            }
+        });
+
+        // Generate complaint ID
+        function generateComplaintId() {
+            const prefix = 'COMP';
+            const year = new Date().getFullYear();
+            const random = Math.floor(Math.random() * 900000) + 100000;
+            return `${prefix}-${year}-${random}`;
+        }
+
+        // Form submission
+        document.getElementById('complaintForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Show loading state
+            const submitBtn = document.getElementById('submit');
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+
+            // Simulate form processing (for Selenium compatibility)
+            setTimeout(() => {
+                const complaintId = generateComplaintId();
+                
+                // Display complaint ID
+                document.getElementById('complaintId').textContent = complaintId;
+                
+                // Show success box
+                const successBox = document.getElementById('successBox');
+                successBox.style.display = 'block';
+                
+                // Scroll to success message
+                successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                // Reset loading state
+                submitBtn.classList.remove('loading');
+                submitBtn.disabled = false;
+
+                // Reset form (optional - keep it for Selenium to capture ID)
+                // Uncomment the line below if you want form to reset after submission
+                // document.getElementById('complaintForm').reset();
+                // document.getElementById('filePreview').style.display = 'none';
+                
+            }, 1500); // Delay for realistic government portal feel
+        });
+
+        // Reset handler
+        document.getElementById('complaintForm').addEventListener('reset', function() {
+            document.getElementById('filePreview').style.display = 'none';
+            document.getElementById('successBox').style.display = 'none';
+            charCount.textContent = '0';
+        });
+    </script>
+</body>
+</html>
